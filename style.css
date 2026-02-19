@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.board-controls {
+    margin-bottom: 15px;
+}
+
+.board-controls input,
+.board-controls select,
+.board-controls button {
+    padding: 8px;
+    margin: 5px;
+    border-radius: 6px;
+    border: none;
+}
+
+.board-controls button {
+    background: #222;
+    color: white;
+    cursor: pointer;
+}
+
+.upload-section {
+    margin-bottom: 20px;
+}
+
+.upload-section input,
+.upload-section select,
+.upload-section button {
+    padding: 8px;
+    margin: 5px;
+    border-radius: 6px;
+    border: none;
+}
+
+.upload-section input {
+    min-width: 300px;
+}
+
+.upload-section button {
+    background: #222;
+    color: white;
+    cursor: pointer;
+}
+
+.board {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.column {
+    background: white;
+    color: black;
+    width: 32%;
+    min-height: 400px;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.column h2 {
+    margin-bottom: 10px;
+}
+
+.image-card {
+    margin: 10px 0;
+    padding: 15px;
+    background: #f1f1f1;
+    border-radius: 8px;
+    cursor: grab;
+    position: relative;
+    min-height: 50px;
+}
+
+.image-card img {
+    width: 100%;
+    border-radius: 8px;
+    display: none;
+}
+
+.delete-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.edit-btn {
+    position: absolute;
+    top: 5px;
+    right: 35px;
+    background: #4ecdc4;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.comment-btn {
+    position: absolute;
+    top: 5px;
+    right: 65px;
+    background: #95e1d3;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.card-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+    padding: 5px;
+    padding-top: 20px;
+    color: #333;
+}
+
+.card-desc {
+    font-size: 12px;
+    color: #666;
+    padding: 5px;
+    margin-top: 5px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background: white;
+    margin: 10% auto;
+    padding: 20px;
+    width: 400px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.modal-content textarea {
+    min-height: 80px;
+}
+
+.modal-content button {
+    background: #667eea;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+}
+
+.archive-section {
+    background: white;
+    color: black;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 10px;
+    max-width: 800px;
+}
+
+.archive-section h2 {
+    margin-bottom: 15px;
+}
+
+.archive-section button {
+    background: #222;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.archive-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.archive-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    background: #f1f1f1;
+    border-radius: 5px;
+}
+
+.archive-item button {
+    padding: 5px 10px;
+    margin: 0 5px;
+}
+
+.comment {
+    background: #f9f9f9;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border-left: 3px solid #667eea;
+}
+
+#commentList {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}

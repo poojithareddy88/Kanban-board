@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Kanban Board</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>📋 Kanban Board</h1>
+
+    <div class="board-controls">
+        <input type="text" id="boardName" placeholder="New board name">
+        <button onclick="createBoard()">+ New Board</button>
+        <select id="boardSelect" onchange="switchBoard()"></select>
+        <button onclick="toggleArchive()">📦 Archive</button>
+    </div>
+
+    <div class="upload-section">
+        <input type="text" id="taskInput" placeholder="Enter new task...">
+        <select id="columnSelect">
+            <option value="todo">To Do</option>
+            <option value="progress">In Progress</option>
+            <option value="done">Done</option>
+        </select>
+        <button onclick="addTask()">+ Add Task</button>
+    </div>
+
+    <div class="board">
+
+        <div class="column" id="todo" ondragover="allowDrop(event)" ondrop="drop(event)">
+            <h2>To Do</h2>
+        </div>
+
+        <div class="column" id="progress" ondragover="allowDrop(event)" ondrop="drop(event)">
+            <h2>In Progress</h2>
+        </div>
+
+        <div class="column" id="done" ondragover="allowDrop(event)" ondrop="drop(event)">
+            <h2>Done</h2>
+        </div>
+
+    </div>
+
+    <div id="archiveSection" class="archive-section" style="display:none;">
+        <h2>Archived Tasks</h2>
+        <button onclick="toggleArchive()">Close</button>
+        <div id="archiveList" class="archive-list"></div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h2>Edit Card</h2>
+            <input type="text" id="editTitle" placeholder="Title">
+            <textarea id="editDesc" placeholder="Description"></textarea>
+            <button onclick="saveEdit()">Save</button>
+        </div>
+    </div>
+
+    <!-- Comments Modal -->
+    <div id="commentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCommentModal()">&times;</span>
+            <h2>Comments</h2>
+            <div id="commentList"></div>
+            <textarea id="newComment" placeholder="Add a comment..."></textarea>
+            <button onclick="addComment()">Add Comment</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
